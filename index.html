@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHOY — Opening Email</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16261E;--iv:#F5EFE4;--blue:#23479B;--brass:#B9852E;--gold:#E8B04A;--soft:#4A5249;--ground:#E9E2D6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.mail{max-width:680px;margin:0 auto;background:var(--iv)}
+a{color:var(--blue)}
+.pre{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 28px;font-size:13px;color:#5B6158;background:var(--ground)}
+.pre a{color:#5B6158}
+.head{text-align:center;padding:28px 24px 22px}
+.logo{font:700 34px Fraunces,serif;letter-spacing:8px}
+.tag{font-size:12px;letter-spacing:3px;color:#5B6158}
+.hero{background:var(--ink);color:var(--iv);text-align:center;padding:56px 28px 0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.kick{font-size:13px;letter-spacing:3px;color:var(--gold);font-weight:600}
+h1,h2{font-family:Fraunces,serif;margin:0;font-weight:600;text-wrap:balance}
+h1{font-size:clamp(40px,9vw,56px);line-height:1.05}
+h2{font-size:clamp(28px,6vw,36px);line-height:1.1}
+.hero p{margin:0;max-width:460px;color:#D6D2C6}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--iv)}
+.btn.fill{background:var(--iv);color:var(--ink)}.btn.line{color:var(--iv)}
+.hero svg{width:100%;max-width:380px;height:auto;margin-top:16px}
+.steam{animation:rise 3s ease-in-out infinite}
+.steam:nth-child(2){animation-delay:.6s}.steam:nth-child(3){animation-delay:1.2s}
+@keyframes rise{0%,100%{opacity:.3;transform:translateY(6px)}50%{opacity:.9;transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.steam{animation:none}}
+.sec{padding:56px 28px 24px;text-align:center;display:flex;flex-direction:column;gap:8px}
+.eye{font-size:12px;letter-spacing:3px;color:#7A5A1E;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:8px 28px 48px}
+.tea{background:#fff;border-radius:20px;padding:26px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.tea b{font:600 21px Fraunces,serif}.tea p{margin:0;font-size:14px;color:var(--soft)}.tea small{color:#6B6F66}
+.box{margin:0 28px;background:#fff;border:1px solid #D9CFBE;border-radius:24px;padding:36px 28px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+.opt{min-height:52px;padding:10px;border-radius:14px;border:1px solid #C9BEA9;background:var(--iv);color:var(--ink);font:15px Inter,sans-serif;cursor:pointer}
+.opt:hover,.opt:focus-visible{border-color:var(--blue);outline:2px solid var(--blue)}
+.res{font:700 34px Fraunces,serif;color:var(--blue)}
+.ghost{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:14px Inter;cursor:pointer}
+.zones{display:flex;flex-direction:column;gap:14px;padding:16px 28px 56px}
+.zone{display:flex;gap:18px;align-items:flex-start;padding:20px;background:#fff;border-radius:18px;text-align:left}
+.ic{flex:0 0 48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.zone b{font-size:16px}.zone p{margin:4px 0 0;font-size:14px;color:var(--soft)}
+.comp{background:var(--blue);color:#fff;padding:48px 28px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.comp .big{font:700 40px Fraunces,serif}
+.comp p{margin:0;max-width:440px;color:#E6ECF9}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+input{height:46px;padding:0 14px;border-radius:12px;border:0;font:16px Inter,sans-serif}
+.cta{min-height:46px;padding:0 22px;border-radius:12px;border:0;background:var(--gold);color:var(--ink);font:700 14px Inter;cursor:pointer}
+.gift{padding:48px 28px;display:flex;gap:24px;align-items:center}
+.gift svg{flex:0 0 140px}
+.rsvp{background:var(--ink);color:var(--iv);padding:52px 28px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;max-width:460px}
+.clock div{background:#23392D;border-radius:14px;padding:14px 0}
+.clock b{display:block;font:600 34px Fraunces,serif;font-variant-numeric:tabular-nums}
+.clock span{font-size:11px;letter-spacing:2px;color:#B9C2B6}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;font-size:14px;color:#D6D2C6}
+.info b{display:block;color:var(--iv)}
+form{display:flex;flex-direction:column;gap:10px;width:100%;max-width:420px;text-align:left}
+label{font-size:13px;color:#D6D2C6}
+.pills{display:flex;gap:8px}
+.pill{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--iv);background:transparent;color:var(--iv);font:14px Inter;cursor:pointer}
+.pill[aria-pressed=true]{background:var(--iv);color:var(--ink);font-weight:600}
+.err{color:#F2B8A0;font-size:13px;min-height:18px}
+.foot{padding:36px 28px 44px;text-align:center;font-size:12px;color:#5B6158;display:flex;flex-direction:column;gap:8px}
+@media(max-width:600px){.grid,.opts{grid-template-columns:minmax(0,1fr)}.info{grid-template-columns:minmax(0,1fr)}.gift{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+<div class="mail">
+  <div class="pre"><span><b>Subject:</b> The choyxona is back — and it opens on 18 December</span><a href="#rsvp">View in browser</a></div>
+  <div class="head"><div class="logo">CHOY</div><div class="tag">CHOYXONA, REIMAGINED · TASHKENT</div></div>
+
+  <div class="hero">
+    <div class="kick">OPENING FRIDAY, 18 DECEMBER</div>
+    <h1>The choyxona<br>is back.</h1>
+    <p>Reimagined for a new generation. Our first CHOY house opens its doors on Sayilgoh street — one pot, one table, one long conversation.</p>
+    <div class="btns"><a class="btn fill" href="#rsvp">Reserve a tapchan</a><a class="btn line" href="#menu">See the menu</a></div>
+    <svg viewBox="0 0 380 250" aria-hidden="true">
+      <g fill="none" stroke="#6E7F72" stroke-width="3" stroke-linecap="round"><path class="steam" d="M150 70 q-14 -22 0 -44 q12 -20 0 -40"/><path class="steam" d="M190 74 q-14 -22 0 -44 q12 -20 0 -40"/><path class="steam" d="M230 70 q-14 -22 0 -44 q12 -20 0 -40"/></g>
+      <ellipse cx="190" cy="236" rx="170" ry="14" fill="#0E1913"/>
+      <path d="M50 96 H330 Q322 222 190 228 Q58 222 50 96 Z" fill="#F5EFE4"/>
+      <path d="M58 130 H322" stroke="#23479B" stroke-width="16"/>
+      <g fill="#F5EFE4"><circle cx="90" cy="130" r="4"/><circle cx="130" cy="130" r="4"/><circle cx="170" cy="130" r="4"/><circle cx="210" cy="130" r="4"/><circle cx="250" cy="130" r="4"/><circle cx="290" cy="130" r="4"/></g>
+      <path d="M120 170 q20 -18 40 0 q20 18 40 0 q20 -18 40 0 q20 18 40 0" fill="none" stroke="#23479B" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="190" cy="96" rx="140" ry="12" fill="#B9852E"/>
+    </svg>
+  </div>
+
+  <div class="sec" id="menu"><div class="eye">THE MENU</div><h2>Four cups. Four moods.</h2></div>
+  <div class="grid" id="teas"></div>
+
+  <div class="box" id="quiz"></div>
+
+  <div class="sec"><div class="eye">STEP INSIDE</div><h2>A tea house you'll want to stay in.</h2></div>
+  <div class="zones">
+    <div class="zone"><div class="ic" style="background:#23479B"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F5EFE4" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div><div><b>The Tea Wall</b><p>Floor-to-ceiling Rishton-blue tins. Open any one, smell it, take it home.</p></div></div>
+    <div class="zone"><div class="ic" style="background:#16261E"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F5EFE4" stroke-width="1.8" aria-hidden="true"><path d="M5 9h12v5a6 6 0 0 1-12 0z"/><path d="M17 10h2a2 2 0 0 1 0 4h-2"/><path d="M9 3v3M13 3v3"/></svg></div><div><b>The Tea Bar</b><p>Watch our tea masters brew at a brass samovar tower in the middle of the room.</p></div></div>
+    <div class="zone"><div class="ic" style="background:#B9852E"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16261E" stroke-width="1.8" aria-hidden="true"><path d="M3 14h18v4H3z"/><path d="M5 18v3M19 18v3"/><path d="M6 14v-3h12v3"/></svg></div><div><b>The Tapchan Lounge</b><p>Modern tapchans with cushions, sockets and Wi-Fi. Made for gap, study and long evenings.</p></div></div>
+  </div>
+
+  <div class="comp">
+    <div class="big">COMPETITION</div>
+    <div style="font-size:14px;letter-spacing:2px;color:#DCE4F7">WIN A YEAR OF FREE CHOY</div>
+    <p>How many tins are on our Tea Wall? The closest guess wins one free drink every day for a year. Winner announced on opening night.</p>
+    <div class="row" id="guessBox"><label for="guess" style="position:absolute;left:-9999px">Your guess</label><input id="guess" type="number" min="1" placeholder="Your guess" style="width:170px"><button class="cta" id="guessBtn" type="button">ENTER NOW</button></div>
+    <div id="guessMsg" style="font-weight:600" aria-live="polite"></div>
+  </div>
+
+  <div class="gift">
+    <svg width="140" height="104" viewBox="0 0 150 110" aria-hidden="true"><rect x="10" y="40" width="130" height="64" rx="6" fill="#23479B"/><rect x="4" y="28" width="142" height="18" rx="4" fill="#16306B"/><rect x="68" y="28" width="14" height="76" fill="#E8B04A"/><path d="M75 28 q-26 -30 -32 -6 q8 10 32 6 q26 -30 32 -6 q-8 10 -32 6" fill="#E8B04A"/></svg>
+    <div style="display:flex;flex-direction:column;gap:8px"><div class="eye">OPENING-NIGHT GIFT</div><div style="font:600 26px/1.2 Fraunces,serif">The first 100 guests take home a hand-painted Rishton piyola.</div><div style="font-size:14px;color:var(--soft)">One per guest, while they last.</div></div>
+  </div>
+
+  <div class="rsvp" id="rsvp">
+    <div class="kick">THE DOORS OPEN IN</div>
+    <div class="clock" id="clock"></div>
+    <div class="info"><div><b>When</b>Friday, 18 December<br>from 18:00</div><div><b>Where</b>CHOY, Sayilgoh street<br>Tashkent</div><div><b>Bring</b>This email for<br>your free first cup</div></div>
+    <h2 style="margin-top:12px">Save your tapchan</h2>
+    <form id="form" novalidate>
+      <label for="nm">Your name</label><input id="nm" autocomplete="name">
+      <label for="em">Email</label><input id="em" type="email" autocomplete="email">
+      <label>Guests</label>
+      <div class="pills" id="pills"></div>
+      <div class="err" id="err" aria-live="polite"></div>
+      <button class="cta" style="border-radius:999px;height:50px;font-size:15px" type="submit">Confirm my spot</button>
+    </form>
+    <div id="done" style="font-size:17px" aria-live="polite"></div>
+  </div>
+
+  <div class="foot">
+    <div style="font:700 20px Fraunces,serif;letter-spacing:6px;color:var(--ink)">CHOY</div>
+    <div>Gap shu yerda boshlanadi — the conversation starts here.</div>
+    <div>You are receiving this because you joined the CHOY list. A student startup project by Team Fiv5, Ajou University in Tashkent.</div>
+    <div><a href="3d.html">See the store in 3D</a> · <a href="#rsvp">Unsubscribe</a> · <a href="#rsvp">Privacy</a></div>
+  </div>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const teas=[
+ {n:"Ko'k Choy No.95",d:'The classic green tea of every Uzbek table, brewed the slow way.',c:'#23479B',l:'#9DB36A'},
+ {n:"Za'faron Sut Choy",d:'Saffron milk tea with cardamom. Warm, golden, a little sweet.',c:'#B9852E',l:'#E7C98A'},
+ {n:'Anor Ice Tea',d:'Cold black tea with fresh pomegranate. Bright and sparkling.',c:'#8E2B3A',l:'#C2414F'},
+ {n:"Na'matak & Asal",d:'Rosehip and mountain honey, caffeine-free. Calm in a cup.',c:'#16261E',l:'#C9603A'}];
+$('#teas').innerHTML=teas.map(t=>`<div class="tea"><svg width="120" height="80" viewBox="0 0 120 80" aria-hidden="true"><path d="M14 18 H106 Q102 70 60 72 Q18 70 14 18 Z" fill="${t.c}"/><path d="M16 30 H104" stroke="#F5EFE4" stroke-width="4"/><ellipse cx="60" cy="18" rx="46" ry="5" fill="${t.l}"/></svg><b>${esc(t.n)}</b><p>${esc(t.d)}</p><small>Available from 18.12</small></div>`).join('');
+
+const qs=[{q:'Pick your morning:',o:['Slow and classic','Sweet and cozy','Bright and cold','Calm and healthy']},
+ {q:'Your perfect weekend:',o:['Gap with old friends','Movie night at home','Road trip to Chimgan','Yoga and a long walk']},
+ {q:'Pick one word:',o:['Tradition','Warmth','Energy','Balance']}];
+let step=0,tally=[0,0,0,0];
+const quiz=()=>{
+ const top='<div class="eye">THREE QUESTIONS</div><h2>Which choy are you?</h2>';
+ if(step<3){const q=qs[step];
+  $('#quiz').innerHTML=top+`<div style="font-size:13px;color:#6B6F66">Question ${step+1} of 3</div><div style="font-size:19px;font-weight:600">${q.q}</div><div class="opts">${q.o.map((o,i)=>`<button class="opt" type="button" data-i="${i}">${o}</button>`).join('')}</div>`;
+ } else {const r=teas[tally.indexOf(Math.max(...tally))];
+  $('#quiz').innerHTML=top+`<div style="font-size:14px;color:#6B6F66">Your cup is</div><div class="res">${esc(r.n)}</div><p style="margin:0;max-width:420px;color:var(--soft)">${esc(r.d)} Show this email at the bar on opening night and your first cup is on us.</p><button class="ghost" type="button" id="again">Take it again</button>`;}
+};
+$('#quiz').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b){tally[+b.dataset.i]++;step++;quiz();}if(e.target.id==='again'){step=0;tally=[0,0,0,0];quiz();}});
+quiz();
+
+$('#guessBtn').addEventListener('click',()=>{const v=$('#guess').value.trim();
+ if(!v||+v<1){$('#guessMsg').textContent='Enter a number first.';return;}
+ $('#guessBox').style.display='none';$('#guessMsg').textContent=`Your guess of ${v} is in. Good luck!`;});
+
+const target=Date.parse('2026-12-18T13:00:00Z');
+const pad=n=>String(n).padStart(2,'0');
+const tick=()=>{const d=Math.max(0,target-Date.now());
+ const parts=[[Math.floor(d/864e5),'DAYS'],[Math.floor(d/36e5)%24,'HOURS'],[Math.floor(d/6e4)%60,'MINUTES'],[Math.floor(d/1e3)%60,'SECONDS']];
+ $('#clock').innerHTML=parts.map(p=>`<div><b>${pad(p[0])}</b><span>${p[1]}</span></div>`).join('');};
+tick();setInterval(tick,1000);
+
+let gc=1;const gl=['Just me','Plus one','Plus two'];
+const pills=()=>{$('#pills').innerHTML=gl.map((g,i)=>`<button type="button" class="pill" data-g="${i+1}" aria-pressed="${gc===i+1}">${g}</button>`).join('');};
+$('#pills').addEventListener('click',e=>{const b=e.target.closest('.pill');if(b){gc=+b.dataset.g;pills();}});pills();
+$('#form').addEventListener('submit',e=>{e.preventDefault();
+ const n=$('#nm').value.trim(),m=$('#em').value.trim();
+ if(!n){$('#err').textContent='Please write your name.';return;}
+ if(!/^\S+@\S+\.\S+$/.test(m)){$('#err').textContent='Please write a valid email.';return;}
+ $('#form').style.display='none';
+ $('#done').textContent=`Rahmat, ${n}! Your tapchan for ${['one','two','three'][gc-1]} is saved. See you on 18 December.`;});
+}
+</script>
+</body>
+</html>
